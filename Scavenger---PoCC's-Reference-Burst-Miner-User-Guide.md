@@ -9,9 +9,8 @@ Contents:
 4. Installation
 5. Configuration
 6. Mining
-7. Console
-8. Logging
-9. Advanced
+7. Troubleshooting
+8. Advanced
 ***
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
@@ -119,6 +118,16 @@ The default value is number of CPU cores + 1.
 
 The default value is the number of disks where plot files are stored.
 
+* Pin worker threads to CPU cores
+
+The setting will use as many worker threads as there are CPU cores, if the setting is set to "true".
+
+`# pin worker threads to cpu cores`
+
+`cpu_thread_pinning: false # pin worker threads to cpu cores | default false`
+
+As shown, the default setting is "false".
+
 * RAM size used for nonce caching
 
 The setting refers to number of nonces to be read at once for processing. 
@@ -190,15 +199,46 @@ The two lines shown above, available in the Scavenger configuration file, config
 The general recommendation for the user who wishes to mine Burst, without getting into the application structure and its working cycles, the "Info" level should provide enough information to monitor the application and the mining process. 
 In case of repeated errors, unrelated to configuration and pool/wallet accessibility errors, the "Debug" setting can be turned on, to provide enough information to supporting developers.
 
+* Log files size and number
 
+As mining is a process that, once started, tends to last for long periods of time, and in order to prevent the accumulation of unneeded log files (once the round has successfully passed, the logged information has no real purpose for the miner), the following settings allow the user to control the amount of space that will be used for storing log files.
 
 `logfile_max_count: 10                 # maximum number of log files to keep`
+
 `logfile_max_size : 20                 # maximum size per logfile in MiB`
 
+The first line refers to the number of log files that will be kept in the "log" folder while the maximum size setting controls the size of log files. The above example will keep 10 files of 20 MiB. Once the tenth file reaches the configured size, the first log file will be overwritten.
+
+* Log patterns
+
+The Scavenger allows users to define log patters. For the regular user, the low noise log patterns will provide enough information to monitor the miner operation and get notification about errors and warnings.
+
 `# Low noise log patterns`
+
 `console_log_pattern: '{({d(%H:%M:%S)} [{l}]):16.16} {m}{n}'`
+
 `logfile_log_pattern: '{({d(%Y-%m-%d %H:%M:%S)} [{l}]):26.26} {m}{n}'`
 
+The above settings will display the following information:
+
+Console: time in 24 hour format (hour:minute:second), information level (as described in "Console and logging settings" section) e.g. [INFO], [WARN] and the event and its value (e.g. new block: height_525002, scoop=791).
+
+Log file: date, time in 24 hour format (hour:minute:second), information level (as described in "Console and logging settings" section) e.g. [INFO], [WARN] and the event and its value (e.g. new block: height_525002, scoop=791).
+
+Users can also configure more detailed log patterns using configuration shown below:
+
+
 `# More detailed log patterns`
+
 `#console_log_pattern: '{d(%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}] [{t}] - {M}:{m}{n}'`
+
 `#logfile_log_pattern: '{d(%Y-%m-%dT%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}]-[{t}] [{f}:{L}] - {M}:{m}{n}'`
+
+However, users should note in case e.g. two sets of console or log file logging patterns are provided in the configuration file, the miner won't start.
+
+After the configuration has been set, the users have to save the config.yaml file to the folder where the Scavenger executable is stored.
+
+Since it is possible to make errors by accidentally adding/deleting characters during the editing of the config file, leading to corrupt yaml syntax, users can check the config file for syntax error using e.g. [online YAML syntax error checkers](http://www.yamllint.com/). 
+
+
+## 6. Mining
