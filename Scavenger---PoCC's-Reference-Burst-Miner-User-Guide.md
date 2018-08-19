@@ -144,12 +144,54 @@ As mentioned in the Introduction, Scavenger supports the usage of directIO - a s
 The default value is "true" - i.e. operating system caching layer will be bypassed by the Scavenger with this setting. 
 
 
+* "Get mining info" interval
+
+As the name states it, this setting instructs the miner on the frequency of requesting mining information from the wallet. The value is given in milliseconds. The default value is set to 3000, but in order to avoid skipping "quick" blocks, the setting can be reduced to an amount around 1000ms.
 
 `get_mining_info_interval: 3000        # default 3000ms`
+
+
+* Timeout for pool/wallet requests
+
+The setting instructs the miner for how long to wait for responses from the pool or wallet before proceeding with the next request. The value is given in milliseconds, with a default of 5000.
+
 `timeout: 5000                         # default 5000ms`
+
+* HDD wake-up frequency
+
+If HDD wake-up is available, this setting instructs the Scavenger on how often, after submitting the deadline to the pool/wallet to execute the "HDD wake-up" script. The setting is given in seconds, with a default value 240. 
+
 `wakeup_after: 240                     # default 240s`
+
+If the HDD wake-up script should not be executed, insert 0.
+
+* Console and logging settings
+
+The console settings refer to what will be displayed in the console screen after the mining starts, while logging settings define what information and in which format will be written to log files. 
+
 `console_log_level: 'Info'             # default Info, Options (Off, Error, Warn, Info, Debug, Trace)`
+
 `logfile_log_level: 'Warn'             # default Warn, Options (Off, Error, Warn, Info, Debug, Trace)`
+
+The two lines shown above, available in the Scavenger configuration file, configure the level of information displayed in console and log files, respectively. As the comments show, there are different levels of information that can be written to console or log files.
+
+"Off" - no information will be displayed/logged. User are strongly advised against using this setting.
+
+"Error" - only information shown in console or log will be when an error occurs.
+
+"Warn" - warning and error information display/logging.
+
+"Info" - shows/writes information on regular processes, including warnings and errors.
+
+"Debug" - includes errors, warnings, regular information on processes and additional information relevant for debugging. Note that this setting will increase significantly the size of log files, and provides information of very little use to users with no development related skills.
+
+"Trace" - Includes all above listed information with additional information regarding application process execution. Same as the "Debug" level - it significantly increases the size of log files and includes information relevant for development and optimization.
+
+The general recommendation for the user who wishes to mine Burst, without getting into the application structure and its working cycles, the "Info" level should provide enough information to monitor the application and the mining process. 
+In case of repeated errors, unrelated to configuration and pool/wallet accessibility errors, the "Debug" setting can be turned on, to provide enough information to supporting developers.
+
+
+
 `logfile_max_count: 10                 # maximum number of log files to keep`
 `logfile_max_size : 20                 # maximum size per logfile in MiB`
 
