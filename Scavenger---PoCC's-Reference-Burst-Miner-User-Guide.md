@@ -59,25 +59,92 @@ The Scavenger configuration file is given in YAML format, which can be edited wi
 The contents of the config.yaml file before configuration:
 ### Passphrase
 
+Passphrase setting is mandatory for solo mining. As mentioned above, prior to mining, it is necessary to complete the reward recipient assignment for solo mining as well as for pool mining.
+
 `secret_phrase: 'glad suffer red during single glow shut slam hill death lust although'`
 
-The passphrase is mandatory for solo miners, as it is used for forging blocks. In case the user is planning to mine in a pool, the passphrase should not be provided into the configuration file and the line above can be either deleted from the file or set to be a comment by placing a hash sign (#)at the beginning of the line. 
+In case the user is planning to mine in a pool, the passphrase should not be provided into the configuration file and the line above can be either deleted from the file or set to be a comment by placing a hash sign (#) at the beginning of the line. 
+
+### Numeric Account ID
+
+The numeric account ID is a mandatory parameter both for pool and solo mining. Users are required to provide their own account's numeric ID in order for the miner to identify their plot files.
 
 `account_id: 10282355196851764065`
 
+### Paths To Folders With Plot Files
+
+Paths to plot files are provided in system-native format:
+
+* For Windows systems the path format should be provided as shown below - adapted to the user's file structure:
+
 `plot_dirs:`
-  `- 'test_data'`
-`#  - 'C:\first\windows\plot\dir'`
-`#  - 'C:\second\windows\plot\dir'`
-`#  - '/first/linux/plot/dir'`
-`#  - '/second/linux/plot/dir'`
-`# url: 'http://wallet.dev.burst-test.net:6876'`
-`url: 'http://pool.dev.burst-test.net:8124'`
+
+`- 'C:\first\windows\plot\dir'`
+
+`- 'C:\second\windows\plot\dir'`
+
+
+* Linux file system format: 
+
+`plot_dirs:`
+
+`- '/first/linux/plot/dir'`
+
+`- '/second/linux/plot/dir'`
+
+The miner will use all plot files within configured folder(s). Note that in case plot files are stored on more than one physical or logical drives or folders, each of the locations is listed with a leading hyphen, as in the example.
+
+### Pool Or Wallet URL Setting
+The URL parameter in the configuration file should point to the pool site or to the wallet, for solo mining:
+
+Wallet: `url: 'http://wallet.dev.burst-test.net:6876'` 
+
+Pool: `url: 'http://0-100pool.burstcoin.ro:8880'`
+
+This address is the source from which the mining information is read and to which the deadlines are submitted. Users can get the relevant address on the site of the pool which they want to mine in.
+
+### Mining Settings
+
+The following group of setting affect the resources used for performing the mining related operations and calculations:
+
+* Number of CPU threads to use for calculating deadlines:
+
 `worker_thread_count: 1`
+
+The default value is number of CPU cores + 1.
+
+* Number of CPU threads to use for reading from disks:
+
 `reader_thread_count: 1`
+
+The default value is the number of disks where plot files are stored.
+
+* RAM size used for nonce caching
+
+The setting refers to number of nonces to be read at once for processing. 
+
 `nonces_per_cache: 65536               # default 65536`
+
+The default value is shown above. The RAM size used for caching nonces is calculated as: nonces_per_cache * worker_thread_count * 2 * 64
+
+* Deadline setting
+
+The target deadline is a parameter based on plot files total size. The majority of pools provide a target deadline calculator on their websites, so users are advised to calculate their target deadline and insert the value into the configuration file. 
+ 
 `target_deadline: 10885484741537822773 # default u64::MAX`
+
+Note that most pools have a defined maximum deadline that can be meaningfully submitted to the pool for historic share calculation. With small plot sizes, it might happen that the target deadline given by the calculator exceeds the pool deadline. In such cases, users should use the maximal pool deadline, as any value that exceeds it won't be accepted by the pool.
+
+* Operating system caching
+
+As mentioned in the Introduction, Scavenger supports the usage of directIO - a setting that enables or disables operating system caching. 
+
 `use_direct_io: true                   # default true`
+
+The default value is "true" - i.e. operating system caching layer will be bypassed by the Scavenger with this setting. 
+
+
+
 `get_mining_info_interval: 3000        # default 3000ms`
 `timeout: 5000                         # default 5000ms`
 `wakeup_after: 240                     # default 240s`
