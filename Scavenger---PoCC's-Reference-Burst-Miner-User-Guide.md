@@ -242,3 +242,11 @@ Since it is possible to make errors by accidentally adding/deleting characters d
 
 
 ## 6. Mining
+
+
+Once the preparation steps have been completed, and the configuration of the miner set, users need to start the Scavenger executable and thus the mining is started.
+
+This is what the user will see, if the configuration is correct and the pool is online:
+
+![](https://imgur.com/34yHpll)
+
