@@ -257,3 +257,46 @@ After the plot files have been read, the miner requests mining information from 
 Reading times can be optimized by adjusting settings described in "Mining Settings" section of the previous chapter. 
 The miner then waits for the new round to start, by requesting mining information in intervals set in the config.yaml file.
 
+
+## 7. Troubleshooting
+
+A number of common errors will be described in this chapter, with instructions how to repair them or how to seek further help.
+
+1. "Error getting mining info" usually implies to problems with internet connection or unavailability of the pool/wallet. In most cases, this error will appear in the console and then the miner will proceed its operation, which implies there was a short interval of unavailability. In case the miner console shows this error repeatedly, without proceeding with operations, check the internet connection, the ISP's connection to the internet (traceroute) or the site of the configured  pool (or alternatively, the availability of the wallet for solo miners).
+
+2. "Account's reward recipient doesn't match the pool's" points to wrongly configured pool/wallet information (users should make sure the information in the configuration file is correct by checking the pool site, including the port number) or the reward recipient transaction has not yet been completed. Note that after the reward recipient assignment transaction has been issued, it takes 4 block for it to take effect.
+
+3. "Submitted on wrong height" indicates that the deadline was submitted too late - the block the deadline was for has already been forged and announced on the network, which has moved to the next block. This may occur with "quick" blocks, or when deadlines are submitted via internet connection with high latency. Additionally, it happens when the mining information request is not sent to the wallet often enough, so users might want to set the value to a lower one.
+
+**4. More to be added.**
+
+In case users observe or encounter other problems, or bugs/unexpected behavior of the Scavenger miner, they're encouraged to seek support in any of the Burst community channels. If the observed problem is proven or suspected to be a bug, issue reports can be submitted to **INSERT LINK.**
+
+
+## 8. Advanced
+
+Users who prefer to compile the application from its source code, can do so by downloading the source code from [the PoCC Scavenger release page](https://github.com/PoC-Consortium/scavenger/releases). in order to compile the code, the latest version of Rust is required.To download and install Rust, visit [the Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it.
+After setting up the environment, proceed by executing the following commands in Rust:
+
+`# build debug und run directly`
+
+`cargo run`
+
+`# build debug (unoptimized)`
+
+`cargo build`
+
+`# build release (optimized)`
+
+`cargo build --release`
+
+To test the compiled application using the data provided in "test_data" folder, execute:
+
+`# test`
+
+`cargo test`
+
+Binaries are in target/debug or target/release depending on optimization.
+
+
+
