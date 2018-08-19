@@ -238,6 +238,8 @@ However, users should note in case e.g. two sets of console or log file logging 
 
 After the configuration has been set, the users have to save the config.yaml file to the folder where the Scavenger executable is stored.
 
+**Note that in case the config.yaml file has been changed while the Scavenger is running, in order for the newly provided settings to take effect, the miner has to be restarted.**
+
 Since it is possible to make errors by accidentally adding/deleting characters during the editing of the config file, leading to corrupt yaml syntax, users can check the config file for syntax error using e.g. [online YAML syntax error checkers](http://www.yamllint.com/). 
 
 
@@ -246,7 +248,12 @@ Since it is possible to make errors by accidentally adding/deleting characters d
 
 Once the preparation steps have been completed, and the configuration of the miner set, users need to start the Scavenger executable and thus the mining is started.
 
-This is what the user will see, if the configuration is correct and the pool is online:
+This is what the user will see in the miner console, if the configuration is correct and the pool is online:
 
-![](https://imgur.com/34yHpll)
+![Miner console](https://i.imgur.com/aOeKVsV.png)
+
+The first line shows the CPU instruction set. Further, the miner reads plot files from configured paths. In case a path defined in the config file is not found, the miner will indicate that in the console. The size of plotfiles is given in TiBs (tebibytes, for more information [on the 1024-based multiples of byte refer to this article](https://en.wikipedia.org/wiki/Tebibyte)).
+After the plot files have been read, the miner requests mining information from the wallet and calculates the deadline. Found deadlines are submitted to the pool or the wallet (in solo mining). Once all plot files have been read and all found deadlines submitted to the pool/wallet, the miner declares the round has been finished and displays the duration of the process in milliseconds. 
+Reading times can be optimized by adjusting settings described in "Mining Settings" section of the previous chapter. 
+The miner then waits for the new round to start, by requesting mining information in intervals set in the config.yaml file.
 
