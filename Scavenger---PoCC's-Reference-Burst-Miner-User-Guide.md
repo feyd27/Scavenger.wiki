@@ -42,7 +42,7 @@ Scavenger is available for download at the [dedicated Scavenger page of the PoC-
 * scavenger-1.0.0-x86_64-pc-windows-msvc.zip - for Windows systems
 * scavenger-1.0.0-x86_64-unknown-linux-musl.tar.gz - for Linux systems
 
-The application source code is also available for download and can be used after it has been compiled, which is described in chapter 9 of this user guide.
+The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
 After downloading the desired version of the Scavenger, users should unzip the archive. The resulting folder will contain the executable file and the configuration file ("config.yaml"), together with the "test_data" folder. 
 
@@ -174,7 +174,7 @@ If HDD wake-up is available, this setting instructs the Scavenger on how often, 
 
 If the HDD wake-up script should not be executed, insert 0.
 
-* Console and logging settings
+### Console and logging settings
 
 The console settings refer to what will be displayed in the console screen after the mining starts, while logging settings define what information and in which format will be written to log files. 
 
@@ -209,7 +209,7 @@ As mining is a process that, once started, tends to last for long periods of tim
 
 The first line refers to the number of log files that will be kept in the "log" folder while the maximum size setting controls the size of log files. The above example will keep 10 files of 20 MiB. Once the tenth file reaches the configured size, the first log file will be overwritten.
 
-* Log patterns
+### Log patterns
 
 The Scavenger allows users to define log patters. For the regular user, the low noise log patterns will provide enough information to monitor the miner operation and get notification about errors and warnings.
 
@@ -270,7 +270,7 @@ A number of common errors will be described in this chapter, with instructions h
 
 **4. More to be added.**
 
-In case users observe or encounter other problems, or bugs/unexpected behavior of the Scavenger miner, they're encouraged to seek support in any of the Burst community channels. If the observed problem is proven or suspected to be a bug, issue reports can be submitted to **INSERT LINK.**
+In case users observe errors or encounter other problems, or bugs/unexpected behavior of the Scavenger miner, they're encouraged to seek support in any of the Burst community channels. If the observed problem is proven or suspected to be a bug, issue reports can be submitted to **INSERT LINK.**
 
 
 ## 8. Advanced
