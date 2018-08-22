@@ -20,9 +20,10 @@ Distinctive features of the Scavenger are:
 * Direct IO usage which bypasses the OS caching layer
 * Support for AVX2, AVX and SSE
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
+* Support for GPU mining (as of version 1.2)
 
 
-This document accommodates Scavenger version 1.0, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
 
 ## 2. Requirements
@@ -39,8 +40,8 @@ In order to mine Burst, users have to have an active Burst account and stored pl
 
 Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers two compiled versions of the application:
 
-* scavenger-1.0.0-x86_64-pc-windows-msvc.zip - for Windows systems
-* scavenger-1.0.0-x86_64-unknown-linux-musl.tar.gz - for Linux systems
+* scavenger-1.2.0-x86_64-pc-windows-msvc.zip - for Windows systems
+* scavenger-1.2.0-x86_64-unknown-linux-musl.tar.gz - for Linux systems
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
@@ -91,7 +92,7 @@ Paths to plot files are provided in system-native format:
 
 `- '/second/linux/plot/dir'`
 
-The miner will use all plot files within configured folder(s). Note that in case plot files are stored on more than one physical or logical drives or folders, each of the locations is listed with a leading hyphen, as in the example.
+The miner will use all plot files within configured folder(s). Note that in case plot files are stored on more than one physical or logical drives or folders, each of the locations is to be listed with a leading hyphen, as in the example.
 
 ### Pool Or Wallet URL Setting
 The URL parameter in the configuration file should point to the pool site or to the wallet, for solo mining:
@@ -106,35 +107,52 @@ This address is the source from which the mining information is read and to whic
 
 The following group of setting affect the resources used for performing the mining related operations and calculations:
 
-* Number of CPU threads to use for calculating deadlines:
+* **HDD Reading Settings**
 
-`worker_thread_count: 1`
+The number of CPU threads to use for reading from disks:
 
-The default value is number of CPU cores + 1.
+`hdd_reader_thread_count: 0            # default 0 (=number of disks)`
 
-* Number of CPU threads to use for reading from disks:
+As shown above, the default value is set to 0. Users are advised to set this value to the number of hard disks where plot files are stored.
 
-`reader_thread_count: 1`
+As mentioned in the Introduction, Scavenger supports the usage of directIO - a setting that enables or disables operating system caching. 
 
-The default value is the number of disks where plot files are stored.
+`hdd_use_direct_io: true               # default true`
 
-* Pin worker threads to CPU cores
+The default value is "true" - i.e. operating system caching layer will be bypassed by the Scavenger with this setting. 
 
-The setting will use as many worker threads as there are CPU cores, if the setting is set to "true".
+If HDD wake-up is available, this setting instructs the Scavenger on how often, after submitting the deadline to the pool/wallet, to execute the "HDD wake-up" script. The setting is given in seconds, with a default value 240. 
 
-`# pin worker threads to cpu cores`
+`wakeup_after: 240                     # default 240s`
 
-`cpu_thread_pinning: false # pin worker threads to cpu cores | default false`
+If the HDD wake-up script should not be executed, insert 0.
+
+* **CPU Usage Settings**
+
+Number of CPU threads to use for calculating deadlines:
+
+`cpu_worker_thread_count: 4            # default 4 (0=GPU only)`
+
+As shown above, the default setting is 4. In case only GPU is to be used for deadlines calculation, the number of CPU threads used for calculation should be set to 0.
+
+To set the amount of RAM used for nonce caching, use the following configuration file line, which refers to number of nonces to be read at once for processing. 
+
+`cpu_nonces_per_cache: 65536           # default 65536`
+
+The default value is shown above. The RAM size used for caching nonces is calculated as: nonces_per_cache * worker_thread_count * 2 * 64
+
+The following setting will use as many worker threads as there are CPU cores, if the setting is set to "true".
+
+`cpu_thread_pinning: false             # default false`
 
 As shown, the default setting is "false".
 
-* RAM size used for nonce caching
+* **GPU Settings**
 
-The setting refers to number of nonces to be read at once for processing. 
-
-`nonces_per_cache: 65536               # default 65536`
-
-The default value is shown above. The RAM size used for caching nonces is calculated as: nonces_per_cache * worker_thread_count * 2 * 64
+`gpu_platform: 0                       # default 0`
+`gpu_device: 0                         # default 0`
+`gpu_worker_thread_count: 0            # default 0 (0=CPU only)`
+`gpu_nonces_per_cache: 524288          # default 524288`
 
 * Deadline setting
 
@@ -144,11 +162,7 @@ The target deadline is a parameter based on plot files total size. The majority 
 
 Note that most pools have a defined maximum deadline that can be meaningfully submitted to the pool for historic share calculation. With small plot sizes, it might happen that the target deadline given by the calculator exceeds the pool deadline. In such cases, users should use the maximal pool deadline, as any value that exceeds it won't be accepted by the pool.
 
-* Operating system caching
 
-As mentioned in the Introduction, Scavenger supports the usage of directIO - a setting that enables or disables operating system caching. 
-
-`use_direct_io: true                   # default true`
 
 The default value is "true" - i.e. operating system caching layer will be bypassed by the Scavenger with this setting. 
 
@@ -168,11 +182,7 @@ The setting instructs the miner for how long to wait for responses from the pool
 
 * HDD wake-up frequency
 
-If HDD wake-up is available, this setting instructs the Scavenger on how often, after submitting the deadline to the pool/wallet to execute the "HDD wake-up" script. The setting is given in seconds, with a default value 240. 
 
-`wakeup_after: 240                     # default 240s`
-
-If the HDD wake-up script should not be executed, insert 0.
 
 ### Console and logging settings
 
