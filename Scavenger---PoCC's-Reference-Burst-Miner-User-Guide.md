@@ -21,6 +21,7 @@ Distinctive features of the Scavenger are:
 * Support for AVX2, AVX and SSE
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
 * Support for GPU mining (as of version 1.2)
+* Support for parallel CPU and GPU mining (multi-GPU support is not available)
 
 
 This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
@@ -43,7 +44,7 @@ Scavenger is available for download at the [dedicated Scavenger page of the PoC-
 * scavenger-1.2.0-x86_64-pc-windows-msvc.zip - for Windows systems
 * scavenger-1.2.0-x86_64-unknown-linux-musl.tar.gz - for Linux systems
 
-The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
+The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
 After downloading the desired version of the Scavenger, users should unzip the archive. The resulting folder will contain the executable file and the configuration file ("config.yaml"), together with the "test_data" folder. 
 
@@ -105,7 +106,7 @@ This address is the source from which the mining information is read and to whic
 
 ### Mining Settings
 
-The following group of setting affect the resources used for performing the mining related operations and calculations:
+The following group of settings affect the resources used for performing the mining related operations and calculations:
 
 * **HDD Reading Settings**
 
@@ -139,49 +140,62 @@ To set the amount of RAM used for nonce caching, use the following configuration
 
 `cpu_nonces_per_cache: 65536           # default 65536`
 
-The default value is shown above. The RAM size used for caching nonces is calculated as: nonces_per_cache * worker_thread_count * 2 * 64
+The default value is 65536. The RAM size used for caching nonces is calculated as: nonces_per_cache * worker_thread_count * 2 * 64
 
 The following setting will use as many worker threads as there are CPU cores, if the setting is set to "true".
 
 `cpu_thread_pinning: false             # default false`
 
-As shown, the default setting is "false".
+The default setting is "false".
 
 * **GPU Settings**
 
+With the introduction of GPU support for deadline calculation, a new set of configuration parameters has been added to the Scavenger config file.
+
+To list GPUs available on the system, users can run Scavenger with CLI option -o, and the Scavenger will display available GPU platforms and devices. An example is shown in the image below:
+
+![Available GPUs displayed](https://i.imgur.com/NRymQ8b.png)
+
+In order to use the GPU, the following settings have to be provided to the configuration file:
+
+GPU platform and device are self-explanatory and can be obtained as described above.
+
 `gpu_platform: 0                       # default 0`
+
 `gpu_device: 0                         # default 0`
+
+The GPU worker thread count refers to the number of threads used for GPU processing. In case no GPU is available on the system or it shouldn't be used, users should leave the default setting of 0.
+
 `gpu_worker_thread_count: 0            # default 0 (0=CPU only)`
+
+GPU nonces per cache setting can improve the miner performance on some systems. It is practically impossible to give a general recommendation about this setting, as the performance depends on CPU settings and the overall system capability.
+
 `gpu_nonces_per_cache: 524288          # default 524288`
 
-* Deadline setting
+Users can change this setting and observe how it will affect the performance, and adapt both this and the CPU nonces per cache setting until they reach desired improvements.
+
+
+* **Deadline setting**
 
 The target deadline is a parameter based on plot files total size. The majority of pools provide a target deadline calculator on their websites, so users are advised to calculate their target deadline and insert the value into the configuration file. 
  
-`target_deadline: 10885484741537822773 # default u64::MAX`
+`target_deadline: 4294967295           # default u32::MAX`
 
-Note that most pools have a defined maximum deadline that can be meaningfully submitted to the pool for historic share calculation. With small plot sizes, it might happen that the target deadline given by the calculator exceeds the pool deadline. In such cases, users should use the maximal pool deadline, as any value that exceeds it won't be accepted by the pool.
-
-
-
-The default value is "true" - i.e. operating system caching layer will be bypassed by the Scavenger with this setting. 
+Note that most pools have a defined maximal deadline that can be meaningfully submitted to the pool for historic share calculation. With small plot sizes, it might happen that the target deadline given by the calculator exceeds the pool deadline. In such cases, users should use the maximal pool deadline, as any value that exceeds it won't be accepted by the pool.
 
 
-* "Get mining info" interval
+* **"Get mining info" interval**
 
 As the name states it, this setting instructs the miner on the frequency of requesting mining information from the wallet. The value is given in milliseconds. The default value is set to 3000, but in order to avoid skipping "quick" blocks, the setting can be reduced to an amount around 1000ms.
 
 `get_mining_info_interval: 3000        # default 3000ms`
 
 
-* Timeout for pool/wallet requests
+* **Timeout for pool/wallet requests**
 
 The setting instructs the miner for how long to wait for responses from the pool or wallet before proceeding with the next request. The value is given in milliseconds, with a default of 5000.
 
 `timeout: 5000                         # default 5000ms`
-
-* HDD wake-up frequency
-
 
 
 ### Console and logging settings
@@ -209,7 +223,7 @@ The two lines shown above, available in the Scavenger configuration file, config
 The general recommendation for the user who wishes to mine Burst, without getting into the application structure and its working cycles, the "Info" level should provide enough information to monitor the application and the mining process. 
 In case of repeated errors, unrelated to configuration and pool/wallet accessibility errors, the "Debug" setting can be turned on, to provide enough information to supporting developers.
 
-* Log files size and number
+* **Log files size and number**
 
 As mining is a process that, once started, tends to last for long periods of time, and in order to prevent the accumulation of unneeded log files (once the round has successfully passed, the logged information has no real purpose for the miner), the following settings allow the user to control the amount of space that will be used for storing log files.
 
@@ -278,9 +292,15 @@ A number of common errors will be described in this chapter, with instructions h
 
 3. "Submitted on wrong height" indicates that the deadline was submitted too late - the block the deadline was for has already been forged and announced on the network, which has moved to the next block. This may occur with "quick" blocks, or when deadlines are submitted via internet connection with high latency. Additionally, it happens when the mining information request is not sent to the wallet often enough, so users might want to set the value to a lower one.
 
-**4. More to be added.**
+4. "Reader:error reading chunk from ..." is an error occurring when a configured plot file destination isn't found. This can happen due to HDD malfunction (or connecting cable malfunction). If this error is observed, users are advised to check the disk for which the error is reported and run relevant diagnostics.
 
-In case users observe errors or encounter other problems, or bugs/unexpected behavior of the Scavenger miner, they're encouraged to seek support in any of the Burst community channels. If the observed problem is proven or suspected to be a bug, issue reports can be submitted to **INSERT LINK.**
+In case users observe errors or encounter other problems or bugs/unexpected behavior of the Scavenger miner, they're encouraged to seek support in any of the Burst community channels.
+
+* [Burstcoin Discord Channel](https://discord.gg/VYeUwA)
+* [Burstcoin main telegram channel](https://t.me/burstcoin)
+* [Burstcoin Mining Telegram Channel](https://t.me/BurstCoinMining)
+
+ If the observed problem is proven or suspected to be a bug, issue reports can be submitted to [the Scavenger GitHub repository issues page](https://github.com/PoC-Consortium/scavenger/issues).
 
 
 ## 8. Advanced
@@ -306,7 +326,4 @@ To test the compiled application using the data provided in "test_data" folder, 
 
 `cargo test`
 
-Binaries are in target/debug or target/release depending on optimization.
-
-
-
+Binaries are located in target/debug or target/release depending on optimization.
