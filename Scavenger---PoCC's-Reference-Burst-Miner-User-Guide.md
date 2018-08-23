@@ -296,8 +296,8 @@ A number of common errors will be described in this chapter, with instructions h
 
 In case users observe errors or encounter other problems or bugs/unexpected behavior of the Scavenger miner, they're encouraged to seek support in any of the Burst community channels.
 
-* [Burstcoin Discord Channel](https://discord.gg/VYeUwA)
-* [Burstcoin main telegram channel](https://t.me/burstcoin)
+* [Burstcoin Discord channel](https://discord.gg/VYeUwA)
+* [Burstcoin Main Telegram channel](https://t.me/burstcoin)
 * [Burstcoin Mining Telegram Channel](https://t.me/BurstCoinMining)
 
  If the observed problem is proven or suspected to be a bug, issue reports can be submitted to [the Scavenger GitHub repository issues page](https://github.com/PoC-Consortium/scavenger/issues).
