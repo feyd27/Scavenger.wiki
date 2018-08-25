@@ -1,16 +1,4 @@
-# Scavenger - PoCC's Reference Burst Miner User Guide 
-![Scavenger logo](https://i.imgur.com/MKlY9Oy.png)
-***
-Contents:
-
-1. Introduction
-2. Requirements
-3. Prerequisites 
-4. Installation
-5. Configuration
-6. Mining
-7. Troubleshooting
-8. Advanced
+### Scavenger - PoCC's Reference Burst Miner User Guide 
 ***
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
@@ -26,15 +14,23 @@ Distinctive features of the Scavenger are:
 
 This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
 
 ## 2. Requirements
 
 Scavenger can run and has been tested on 64-bit operating systems: Windows, Linux, Unix, MacOS.
 
 
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
+
 ## 3. Prerequisites
 
 In order to mine Burst, users have to have an active Burst account and stored plot files. Additionally, the reward recipient has to be set prior to start of Burst mining, regardless of whether the user will mine in a pool or solo mine. As it is outside the scope of this document to provide further details on necessary steps that precede mining, users are advised to familiarize themselves with the concept of Burst mining and preparation steps through the [mining section of the Burst Wiki](https://burstwiki.org/wiki/Main_Page).
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
 
 ## 4. Installation
@@ -51,6 +47,9 @@ After downloading the desired version of the Scavenger, users should unzip the a
 Users should note that the executable file and the configuration have to be stored in the same folder for the Scavenger to work.
 
 After the archive has been unzipped, the installation is complete.
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
 
 ## 5. Configuration
@@ -266,6 +265,8 @@ After the configuration has been set, the users have to save the config.yaml fil
 
 Since it is possible to make errors by accidentally adding/deleting characters during the editing of the config file, leading to corrupt yaml syntax, users can check the config file for syntax error using e.g. [online YAML syntax error checkers](http://www.yamllint.com/). 
 
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
 
 ## 6. Mining
 
@@ -280,6 +281,10 @@ The first line shows the CPU instruction set. Further, the miner reads plot file
 After the plot files have been read, the miner requests mining information from the wallet and calculates the deadline. Found deadlines are submitted to the pool or the wallet (in solo mining). Once all plot files have been read and all found deadlines submitted to the pool/wallet, the miner declares the round has been finished and displays the duration of the process in milliseconds. 
 Reading times can be optimized by adjusting settings described in "Mining Settings" section of the previous chapter. 
 The miner then waits for the new round to start, by requesting mining information in intervals set in the config.yaml file.
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
 
 
 ## 7. Troubleshooting
@@ -301,6 +306,9 @@ In case users observe errors or encounter other problems or bugs/unexpected beha
 * [Burstcoin Mining Telegram Channel](https://t.me/BurstCoinMining)
 
  If the observed problem is proven or suspected to be a bug, issue reports can be submitted to [the Scavenger GitHub repository issues page](https://github.com/PoC-Consortium/scavenger/issues).
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
 
 ## 8. Advanced
