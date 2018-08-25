@@ -65,11 +65,20 @@ Passphrase setting is mandatory for solo mining. As mentioned above, prior to mi
 
 In case the user is planning to mine in a pool, the passphrase should not be provided into the configuration file and the line above can be either deleted from the file or set to be a comment by placing a hash sign (#) at the beginning of the line. 
 
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
+
 ### Numeric Account ID
 
 The numeric account ID is a mandatory parameter both for pool and solo mining. Users are required to provide their own account's numeric ID in order for the miner to identify their plot files.
 
 `account_id: 10282355196851764065`
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
+
 
 ### Paths To Folders With Plot Files
 
@@ -94,6 +103,10 @@ Paths to plot files are provided in system-native format:
 
 The miner will use all plot files within configured folder(s). Note that in case plot files are stored on more than one physical or logical drives or folders, each of the locations is to be listed with a leading hyphen, as in the example.
 
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
+
 ### Pool Or Wallet URL Setting
 The URL parameter in the configuration file should point to the pool site or to the wallet, for solo mining:
 
@@ -102,6 +115,11 @@ Wallet: `url: 'http://wallet.dev.burst-test.net:6876'`
 Pool: `url: 'http://0-100pool.burstcoin.ro:8880'`
 
 This address is the source from which the mining information is read and to which the deadlines are submitted. Users can get the relevant address on the site of the pool which they want to mine in.
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
+
 
 ### Mining Settings
 
@@ -197,6 +215,10 @@ The setting instructs the miner for how long to wait for responses from the pool
 `timeout: 5000                         # default 5000ms`
 
 
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
+
+
 ### Console and logging settings
 
 The console settings refer to what will be displayed in the console screen after the mining starts, while logging settings define what information and in which format will be written to log files. 
@@ -231,6 +253,10 @@ As mining is a process that, once started, tends to last for long periods of tim
 `logfile_max_size : 20                 # maximum size per logfile in MiB`
 
 The first line refers to the number of log files that will be kept in the "log" folder while the maximum size setting controls the size of log files. The above example will keep 10 files of 20 MiB. Once the tenth file reaches the configured size, the first log file will be overwritten.
+
+
+_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
+
 
 ### Log patterns
 
