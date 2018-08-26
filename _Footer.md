@@ -1,0 +1,1 @@
+_Scavenger Burst Miner v1.2 User Guide_
