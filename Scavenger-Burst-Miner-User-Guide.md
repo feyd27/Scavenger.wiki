@@ -5,11 +5,16 @@ The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burs
 
 Distinctive features of the Scavenger are:
 
+* Multi-account solo and pool mining support
 * Direct IO usage which bypasses the OS caching layer
 * Support for AVX2, AVX and SSE
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
 * Support for GPU mining (as of version 1.2)
+* GPU DMA memory transfers support
 * Support for parallel CPU and GPU mining (multi-GPU support is not available)
+* Usability improvements (reading and processing speed indicators)
+* System benachmark
+* Overlapping plot files indication
 
 
 This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
@@ -57,23 +62,18 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 Before starting to mine Burst, the configuration file has to be edited.
 The Scavenger configuration file is given in YAML format, which can be edited with any text processor (such as Notepad or Notepad++). 
 The contents of the config.yaml file before configuration:
-### Passphrase
+### Passphrase and account ID settings for solo mining
 
-Passphrase setting is mandatory for solo mining. As mentioned above, prior to mining, it is necessary to complete the reward recipient assignment for solo mining as well as for pool mining.
+Passphrase and account numeric ID setting is mandatory for solo mining. As mentioned above, prior to mining, it is necessary to complete the reward recipient assignment for solo mining as well as for pool mining.
 
-`secret_phrase: 'glad suffer red during single glow shut slam hill death lust although'`
+`account_id_to_secret_phrase:        60282355196851764065: 'glad suffer red during single bear shut slam hill death papi although'           # define accounts and passphrases for solo mining'`
 
-In case the user is planning to mine in a pool, the passphrase should not be provided into the configuration file and the line above can be either deleted from the file or set to be a comment by placing a hash sign (#) at the beginning of the line. 
+As of Scavenger version 1.2, multi-account mining is supported, so in case the user wishes to solo mine to several different accounts, they should provide the account_id_to_secret_phrase parameter in the format shown above for each of the accounts used to create plot files that will be used.
 
-
-_[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
-
-
-### Numeric Account ID
-
-The numeric account ID is a mandatory parameter both for pool and solo mining. Users are required to provide their own account's numeric ID in order for the miner to identify their plot files.
-
-`account_id: 10282355196851764065`
+### Passphrase and account ID settings for pool mining
+Pool mining doesn't require account ID and passphrase settings, so the entire line can be deleted from the configuration file or marked as a comment by placing a hash sign (#) at the beginning of the line. 
+This is due to the capability of the miner to read the numeric account ID from plot files.
+Same as in case of solo mining, mining can be done to multiple accounts, by using plot files plotted with different account ID. In case of, e.g. a multi-account pool-mining operation is being configured,the relevant accounts will be read from plot files configured in the next step.
 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
@@ -115,6 +115,8 @@ Wallet: `url: 'http://wallet.dev.burst-test.net:6876'`
 Pool: `url: 'http://0-100pool.burstcoin.ro:8880'`
 
 This address is the source from which the mining information is read and to which the deadlines are submitted. Users can get the relevant address on the site of the pool which they want to mine in.
+
+**Note that multi-pool mining is NOT supported, so only one pool address should be provided.**
 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
@@ -167,7 +169,8 @@ The default setting is "false".
 
 * **GPU Settings**
 
-With the introduction of GPU support for deadline calculation, a new set of configuration parameters has been added to the Scavenger config file.
+With the introduction of GPU support for deadline calculation, a new set of configuration parameters has been added to the Scavenger config file. 
+**Before enabling GPU mining, ensure that the latest available GPU drivers are installed on the system.**
 
 To list GPUs available on the system, users can run Scavenger with CLI option -o, and the Scavenger will display available GPU platforms and devices. An example is shown in the image below:
 
@@ -190,6 +193,11 @@ GPU nonces per cache setting can improve the miner performance on some systems. 
 `gpu_nonces_per_cache: 524288          # default 524288`
 
 Users can change this setting and observe how it will affect the performance, and adapt both this and the CPU nonces per cache setting until they reach desired improvements.
+
+`gpu_mem_mapping: false                # default false`
+
+The option shown above enable memory mapping. Enabling this option can result in ZeroCopyBuffers for CPU integrated GPUs, while on some GPUs it will speed up the data transfer. Users are advised to test the option and estimate the effects on their system.
+
 
 
 * **Deadline setting**
@@ -219,7 +227,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 
 
 
-### Console and logging settings
+### Console And Logging Settings
 
 The console settings refer to what will be displayed in the console screen after the mining starts, while logging settings define what information and in which format will be written to log files. 
 
@@ -257,16 +265,36 @@ The first line refers to the number of log files that will be kept in the "log" 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
+### Usability Features Settings
 
-### Log patterns
+Scavenger allows users to configure additional settings, that will show the system performance.
+The show progress, when enabled (default) will show the progress and speed of processing.
+
+`show_progress: true                   # default true ` 
+
+
+**INSERT SCREENSHOT HERE **
+
+The drive stats option will show the speed of reading disks. To enable it, change the value of the parameter to "true".
+
+
+`show_drive_stats: false               # default false` 
+
+The benchmark option will test system capabilities.  
+When the default "disabled" is changed to "I/O" the Scavenger will display the maximum HDD reading speed (no hashing is performed for this test).
+If the value is set to "XPU" the maximum hashing speed will be shown.
+
+`benchmark_only: 'disabled'            # default disabled, options (disabled, I/O, XPU)`
+
+### Log Patterns
 
 The Scavenger allows users to define log patters. For the regular user, the low noise log patterns will provide enough information to monitor the miner operation and get notification about errors and warnings.
 
 `# Low noise log patterns`
 
-`console_log_pattern: '{({d(%H:%M:%S)} [{l}]):16.16} {m}{n}'`
+`console_log_pattern: '\r{({d(%H:%M:%S)} [{l}]):16.16} {m}{n}'`
 
-`logfile_log_pattern: '{({d(%Y-%m-%d %H:%M:%S)} [{l}]):26.26} {m}{n}'`
+`logfile_log_pattern: '\r{({d(%Y-%m-%d %H:%M:%S)} [{l}]):26.26} {m}{n}'`
 
 The above settings will display the following information:
 
@@ -279,9 +307,9 @@ Users can also configure more detailed log patterns using configuration shown be
 
 `# More detailed log patterns`
 
-`#console_log_pattern: '{d(%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}] [{t}] - {M}:{m}{n}'`
+`#console_log_pattern: '\r{d(%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}] [{t}] - {M}:{m}{n}'`
 
-`#logfile_log_pattern: '{d(%Y-%m-%dT%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}]-[{t}] [{f}:{L}] - {M}:{m}{n}'`
+`#logfile_log_pattern: '\r{d(%Y-%m-%dT%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}]-[{t}] [{f}:{L}] - {M}:{m}{n}'`
 
 However, users should note in case e.g. two sets of console or log file logging patterns are provided in the configuration file, the miner won't start.
 
