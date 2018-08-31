@@ -12,9 +12,9 @@
 ### [3. Prerequisites](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#3-prerequisites)
 ### [4. Installation](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#4-installation)
 ### [5. Configuration](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#5-configuration)
-**[Passphrase](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#passphrase)**
+**[Passphrase And Account ID Settings For Solo Mining](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#passphrase-and-account-id-settings-for-solo-mining)**
 
-**[Numeric Account ID](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#numeric-account-id)**
+**[Passphrase And Account ID Settings For Pool Mining](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#passphrase-and-account-id-settings-for-pool-mining)**
 
 **[Paths To Folders With Plot Files](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#paths-to-folders-with-plot-files)**
 
@@ -23,6 +23,8 @@
 **[Mining Settings](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#mining-settings)**
 
 **[Console And Logging Settings](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#console-and-logging-settings)**
+
+**[Usability Features Settings](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#usability-features-settings)**
 
 **[Log Patterns](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#log-patterns)**
 
