@@ -62,7 +62,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 Before starting to mine Burst, the configuration file has to be edited.
 The Scavenger configuration file is given in YAML format, which can be edited with any text processor (such as Notepad or Notepad++). 
 The contents of the config.yaml file before configuration:
-### Passphrase and account ID settings for solo mining
+### Passphrase And Account ID Settings For Solo Mining
 
 Passphrase and account numeric ID setting is mandatory for solo mining. As mentioned above, prior to mining, it is necessary to complete the reward recipient assignment for solo mining as well as for pool mining.
 
@@ -70,7 +70,7 @@ Passphrase and account numeric ID setting is mandatory for solo mining. As menti
 
 As of Scavenger version 1.2, multi-account mining is supported, so in case the user wishes to solo mine to several different accounts, they should provide the account_id_to_secret_phrase parameter in the format shown above for each of the accounts used to create plot files that will be used.
 
-### Passphrase and account ID settings for pool mining
+### Passphrase And Account ID Settings For Pool Mining
 Pool mining doesn't require account ID and passphrase settings, so the entire line can be deleted from the configuration file or marked as a comment by placing a hash sign (#) at the beginning of the line. 
 This is due to the capability of the miner to read the numeric account ID from plot files.
 Same as in case of solo mining, mining can be done to multiple accounts, by using plot files plotted with different account ID. In case of, e.g. a multi-account pool-mining operation is being configured,the relevant accounts will be read from plot files configured in the next step.
