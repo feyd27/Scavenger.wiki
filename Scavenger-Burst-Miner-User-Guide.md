@@ -7,14 +7,15 @@ Distinctive features of the Scavenger are:
 
 * Multi-account solo and pool mining support
 * Direct IO usage which bypasses the OS caching layer
-* Support for AVX2, AVX and SSE
+* Support for AVX512F,AVX2, AVX and SSE 
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
 * Support for GPU mining (as of version 1.2)
 * GPU DMA memory transfers support
 * Support for parallel CPU and GPU mining (multi-GPU support is not available)
 * Usability improvements (reading and processing speed indicators)
-* System benachmark
+* System benchmark
 * Overlapping plot files indication
+* HTTPS support
 
 
 This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
@@ -42,14 +43,16 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 
 Scavenger is available for download at the [dedicated Scavenger page of the PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/scavenger/releases). The page offers two compiled versions of the application:
 
-* scavenger-1.2.0-x86_64-pc-windows-msvc.zip - for Windows systems
-* scavenger-1.2.0-x86_64-unknown-linux-musl.tar.gz - for Linux systems
+* scavenger-1.2.0-x86_64-pc-windows-msvc-cpu-gpu.zip - for Windows systems with CPU+GPU support
+* scavenger-1.2.0-x86_64-pc-windows-msvc-cpu-only.zip - for Windows systems with CPU support
+* scavenger-1.2.0-x86_64-unknown-linux-musl-cpu-gpu.tar.gz - for Linux systems with CPU+GPU support
+* scavenger-1.2.0-x86_64-mac-os-cpu-gpu.zip- for MacOS systems with CPU+GPU support
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 8 of this user guide.
 
 After downloading the desired version of the Scavenger, users should unzip the archive. The resulting folder will contain the executable file and the configuration file ("config.yaml"), together with the "test_data" folder. 
 
-Users should note that the executable file and the configuration have to be stored in the same folder for the Scavenger to work.
+Users should note that the executable file and the configuration have to be stored in the same folder for the Scavenger to work out-of-the-box. The configuration file can be stored in a different location but would then need to be specified via the --config CLI-option.
 
 After the archive has been unzipped, the installation is complete.
 
@@ -129,7 +132,7 @@ The following group of settings affect the resources used for performing the min
 
 * **HDD Reading Settings**
 
-The number of CPU threads to use for reading from disks:
+The number of disks read in parallel:
 
 `hdd_reader_thread_count: 0            # default 0 (=number of disks)`
 
@@ -190,7 +193,7 @@ The GPU worker thread count refers to the number of threads used for GPU process
 
 GPU nonces per cache setting can improve the miner performance on some systems. It is practically impossible to give a general recommendation about this setting, as the performance depends on CPU settings and the overall system capability.
 
-`gpu_nonces_per_cache: 524288          # default 524288`
+`gpu_nonces_per_cache: 262144          # default 262144`
 
 Users can change this setting and observe how it will affect the performance, and adapt both this and the CPU nonces per cache setting until they reach desired improvements.
 
@@ -265,7 +268,7 @@ The first line refers to the number of log files that will be kept in the "log" 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
-### Usability Features Settings
+### Performance Analysis And Benchmark Settings
 
 Scavenger allows users to configure additional settings, that will show the system performance.
 The show progress, when enabled (default) will show the progress and speed of processing.
@@ -273,7 +276,9 @@ The show progress, when enabled (default) will show the progress and speed of pr
 `show_progress: true                   # default true ` 
 
 
-**INSERT SCREENSHOT HERE **
+![](https://i.imgur.com/Yr09PhP.png)
+
+As shown in the screenshot, users can see the amount of data that has been read and that is to be read, the percentage, the average reading speed from the start of the round and the estimated time until the reading will be completed.
 
 The drive stats option will show the speed of reading disks. To enable it, change the value of the parameter to "true".
 
@@ -292,9 +297,9 @@ The Scavenger allows users to define log patters. For the regular user, the low 
 
 `# Low noise log patterns`
 
-`console_log_pattern: '\r{({d(%H:%M:%S)} [{l}]):16.16} {m}{n}'`
+`console_log_pattern: '{({d(%H:%M:%S)} [{l}]):16.16} {m}{n}'`
 
-`logfile_log_pattern: '\r{({d(%Y-%m-%d %H:%M:%S)} [{l}]):26.26} {m}{n}'`
+`logfile_log_pattern: '{({d(%Y-%m-%d %H:%M:%S)} [{l}]):26.26} {m}{n}'`
 
 The above settings will display the following information:
 
@@ -307,9 +312,9 @@ Users can also configure more detailed log patterns using configuration shown be
 
 `# More detailed log patterns`
 
-`#console_log_pattern: '\r{d(%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}] [{t}] - {M}:{m}{n}'`
+`#console_log_pattern: '{d(%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}] [{t}] - {M}:{m}{n}'`
 
-`#logfile_log_pattern: '\r{d(%Y-%m-%dT%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}]-[{t}] [{f}:{L}] - {M}:{m}{n}'`
+`#logfile_log_pattern: '{d(%Y-%m-%dT%H:%M:%S.%3f%z)} [{h({l}):<5}] [{T}]-[{t}] [{f}:{L}] - {M}:{m}{n}'`
 
 However, users should note in case e.g. two sets of console or log file logging patterns are provided in the configuration file, the miner won't start.
 
@@ -365,10 +370,10 @@ In case users observe errors or encounter other problems or bugs/unexpected beha
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
 
-## 8. Advanced
+## 8. Compiling
 
-Users who prefer to compile the application from its source code, can do so by downloading the source code from [the PoCC Scavenger release page](https://github.com/PoC-Consortium/scavenger/releases). in order to compile the code, the latest version of Rust is required.To download and install Rust, visit [the Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it.
-After setting up the environment, proceed by executing the following commands in Rust:
+Users who prefer to compile the application from its source code, can do so by downloading the source code from [the PoCC Scavenger release page](https://github.com/PoC-Consortium/scavenger/releases). In order to compile the code, the latest version of Rust is required.To download and install Rust, visit [the Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it.
+After setting up the environment, proceed by executing the following commands in Rust (note that OpenCL support is optional, and in case the user wishes to run or build with OpenCL support the "--featuers opencl: should be appended to commands):
 
 `# build debug und run directly`
 
