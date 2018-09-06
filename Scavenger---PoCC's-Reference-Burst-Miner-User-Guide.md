@@ -24,7 +24,8 @@
 
 **[Console And Logging Settings](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#console-and-logging-settings)**
 
-**[Usability Features Settings](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#usability-features-settings)**
+**[Performance Analysis And Benchmark Settings](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#performance-analysis-and-benchmark-settings)**
+
 
 **[Log Patterns](https://github.com/feyd27/Scavenger/wiki/Scavenger-Burst-Miner-User-Guide#log-patterns)**
 
