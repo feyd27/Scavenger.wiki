@@ -63,7 +63,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 ## 5. Configuration
 
 Before starting to mine Burst, the configuration file has to be edited.
-The Scavenger configuration file is given in YAML format, which can be edited with any text processor (such as Notepad or Notepad++). 
+The Scavenger configuration file is given in YAML, a human-readable data serialization language (for more information about YAML, refer to [this article](https://en.wikipedia.org/wiki/YAML)). It can be edited with any text processor (such as Notepad or Notepad++). 
 The contents of the config.yaml file before configuration:
 ### Passphrase And Account ID Settings For Solo Mining
 
