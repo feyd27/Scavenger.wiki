@@ -3,6 +3,8 @@
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
+This document accommodates Scavenger version 1.4, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+
 Distinctive features of the Scavenger are:
 
 * Multi-account solo and pool mining support
@@ -17,8 +19,23 @@ Distinctive features of the Scavenger are:
 * Overlapping plot files indication
 * HTTPS support
 
+**Improvements in version 1.4:**
 
-This document accommodates Scavenger version 1.2, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+
+* Ninja pool support
+* Improved cross-platform determination of physical sector size
+* Added a sensible fallback for physical sector size determination
+* GPU cli-options have been removed from CPU only build
+* Improved performance for very large mining rigs by adding CPU pinning for reader threads
+* Improved miner interoperability: Scavenger can now also communicate with Creep & Blago proxy servers
+* Option added which enables sending of additional meta-data to proxy server/pool (capacity, hostname, plotfile)
+* Further SHABAL optimizations (~3-5% speed increase)
+* Improved AVX code: added zeroupper to avoid transition penalties
+* Display total number of disks on start
+* Changed info messages: deadlines will now be reported once they are accepted or rejected
+* Changed error messages: improved warning and error messages if deadline submission fails
+* Fixed benchmarking when mem-mapping is enabled
+
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
