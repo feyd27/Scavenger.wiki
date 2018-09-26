@@ -248,6 +248,8 @@ The setting instructs the miner for how long to wait for responses from the pool
 * **Enable/disable sending proxy details**
 
 `send_proxy_details: false             # default false`
+
+
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
 
 
