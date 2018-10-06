@@ -3,13 +3,14 @@
 ## 1. Introduction
 The Scavenger is the reference [Burstcoin](https://www.burst-coin.org/) (or Burst) cross-platform mining software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors) (herein after referred to as "PoCC"), created to further improve and optimize Burst mining.
 
-This document accommodates Scavenger version **1.4**, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
+This document accommodates Scavenger version **1.6**, which is released under the [GNU General Public License v3.0](https://github.com/PoC-Consortium/scavenger/blob/master/LICENSE).
 
 Distinctive features of the Scavenger are:
 
 * Multi-account solo and pool mining support
 * Direct IO usage which bypasses the OS caching layer
 * Support for AVX512F,AVX2, AVX and SSE 
+* x86 32bit & 64bit, arm, aarch64
 * "HDD wake up" feature which prevents HDDs from entering "Sleep" mode
 * Support for GPU mining (as of version 1.2)
 * GPU DMA memory transfers support
@@ -19,22 +20,7 @@ Distinctive features of the Scavenger are:
 * Overlapping plot files indication
 * HTTPS support
 
-**Improvements in version 1.4:**
 
-
-* Ninja pool support
-* Improved cross-platform determination of physical sector size
-* Added a sensible fallback for physical sector size determination
-* GPU cli-options have been removed from CPU only build
-* Improved performance for very large mining rigs by adding CPU pinning for reader threads
-* Improved miner interoperability: Scavenger can now also communicate with Creep & Blago proxy servers
-* Option added which enables sending of additional meta-data to proxy server/pool (capacity, hostname, plotfile)
-* Further SHABAL optimizations (~3-5% speed increase)
-* Improved AVX code: added zeroupper to avoid transition penalties
-* Display total number of disks on start
-* Changed info messages: deadlines will now be reported once they are accepted or rejected
-* Changed error messages: improved warning and error messages if deadline submission fails
-* Fixed benchmarking when mem-mapping is enabled
 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
@@ -42,7 +28,7 @@ _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Refer
 
 ## 2. Requirements
 
-Scavenger can run and has been tested on 64-bit operating systems: Windows, Linux, Unix, MacOS.
+Scavenger can run and has been tested on 32&64-bit operating systems: Windows, Linux, Unix, MacOS & Android.
 
 
 _[To Contents](https://github.com/feyd27/Scavenger/wiki/Scavenger---PoCC's-Reference-Burst-Miner-User-Guide#contents)_
@@ -303,6 +289,8 @@ The show progress, when enabled (default) will show the progress and speed of pr
 ![](https://i.imgur.com/Yr09PhP.png)
 
 As shown in the screenshot, users can see the amount of data that has been read and that is to be read, the percentage, the average reading speed from the start of the round and the estimated time until the reading will be completed.
+
+**Note that the visualization shown in the progress bar doesn't show the full physical size of plot files, but the size that is actually read in a round: Total Size [TiB] = Size scanned per round [GiB] * 4**
 
 The drive stats option will show the speed of reading disks. To enable it, change the value of the parameter to "true".
 
